@@ -54,7 +54,7 @@ def read_csv(name,blob):
     return normalize(name,rows,r.fieldnames)
 
 def baseline():
-    return {k:read_csv(k,(ROOT/'data'/f'{k}.csv').read_bytes()) for k in SCHEMA}
+    return {k:read_csv(k,(ROOT/f'{k}.csv').read_bytes()) for k in SCHEMA}
 
 def from_excel(blob):
     # Read formulas separately, so edited workbook rates can be recomputed without Excel's cache.
