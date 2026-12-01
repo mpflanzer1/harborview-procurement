@@ -1,0 +1,6 @@
+item_id,supplier_id,approval_status,unit_price,lead_time_days,minimum_order_units,pack_size_units
+SHAMPOO,SUP_A,approved,0.8,4,500,50
+SOAP,SUP_A,approved,0.24,3,600,100
+TOILET_PAPER,SUP_A,approved,0.55,3,240,24
+CLEANER,SUP_A,approved,3.1,5,24,12
+TRASH_BAG,SUP_A,approved,0.12,4,500,100

@@ -1,0 +1,11 @@
+scenario_id,scenario_name,application,expected_behavior
+BASE,Normal operations and exact threshold,Both,No overrides. Hotel 03 shampoo reproduces 700 units and $560. REQ001 recommends SUP_C at 96.83 versus SUP_A at 94.30.
+PEAK,High occupancy,Agent 1,Hotel 01 shampoo changes from no reorder to a requisition. Forecast occupancy rises to 98% for the full horizon.
+DELAY,Confirmed delivery delayed,Agent 1,PO001 moves from November 22 to November 27. Hotel 02 shampoo has a stockout before normal replenishment can arrive.
+MISSING_OCC,Missing occupancy forecast,Agent 1,Hotel 04 forecast for November 22 is missing. Stop affected hotel calculations requiring this date and request correction.
+MOQ_PACK,Minimum quantity and pack rounding,Agent 1,"Hotel 05 toilet paper requires an order. Supplier minimum becomes 1,000 units and pack size remains 24, producing 1,008 units. This supplier rule affects all hotels."
+NO_ELIGIBLE,No eligible sourcing supplier,Agent 2,"All three SOAP suppliers fail the on-time requirement. REQ002 produces an exception, no ranked winner."
+NO_APPROVED,Approved supplier inactive,Agent 1,CLEANER preferred supplier becomes inactive for every hotel. Agent cannot create a requisition to this supplier.
+ZERO_STOCK,Genuine zero inventory,Agent 1,"Hotel 07 SOAP on hand becomes zero. This is valid data and requires an urgent shortage exception, not a missing-data error."
+PRICE_CHANGE,Supplier ranking changes,Agent 2,"REQ001 SUP_A unit price drops to $0.60. SUP_A becomes first at 94.30, while SUP_C scores 90.43."
+MISSING_STOCK,Missing inventory quantity,Agent 1,Hotel 08 TRASH_BAG on hand is blank. Stop this hotel-item calculation and request correction. Do not treat it as zero.

@@ -1,0 +1,9 @@
+po_id,hotel_id,item_id,supplier_id,ordered_units,outstanding_units,expected_arrival_date,status
+PO001,Hotel 02,SHAMPOO,SUP_A,400,400,2026-11-22,confirmed
+PO002,Hotel 01,TOILET_PAPER,SUP_A,480,480,2026-11-24,confirmed
+PO003,Hotel 04,TRASH_BAG,SUP_A,800,600,2026-11-21,confirmed
+PO004,Hotel 05,SOAP,SUP_A,600,600,2026-11-22,confirmed
+PO005,Hotel 06,CLEANER,SUP_A,24,0,2026-11-18,received
+PO006,Hotel 07,SHAMPOO,SUP_A,1500,1500,2026-11-21,cancelled
+PO007,Hotel 08,TOILET_PAPER,SUP_A,480,480,2026-11-17,delayed_unconfirmed
+PO008,Hotel 03,SHAMPOO,SUP_A,1000,1000,2026-12-09,confirmed

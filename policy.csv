@@ -1,0 +1,11 @@
+parameter,value,unit,definition
+as_of_date,2026-11-19,date,Snapshot at end of day. Requisitions would be created on this date.
+forecast_days,30,calendar days,Forecast covers the following 30 days.
+extra_coverage_days,7,calendar days,Add seven days to supplier lead time for target stock.
+cost_weight,0.4,fraction,Lowest eligible delivered cost receives 100.
+delivery_weight,0.25,fraction,Delivery score = on-time rate multiplied by 100.
+quality_weight,0.2,fraction,Quality score = (1 - defect rate) multiplied by 100.
+minimum_quantity_weight,0.1,fraction,Score = 100 * (1 - minimum quantity / required quantity).
+payment_weight,0.05,fraction,"Payment score = 100 * min(payment days / cap, 1)."
+payment_cap_days,60,days,Payment score capped at 100.
+approval_required,true,boolean,All purchasing and supplier decisions require human approval.
