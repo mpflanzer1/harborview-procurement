@@ -1,0 +1,68 @@
+dataset,field,type,unit,rule
+hotels,hotel_id,text,identifier,Primary key. Hotel 01 through Hotel 08.
+hotels,rooms,integer,rooms,"Positive fixed room capacity. Chain total 1,000."
+items,item_id,text,identifier,Primary key. Join to item_id in all item-level files.
+items,item_name,text,description,Product specification stays consistent across suppliers.
+items,unit,text,base unit,"Purchasing, inventory, and usage share this unit."
+usage_rates,item_id,text,identifier,Primary key. Foreign key to items.
+usage_rates,units_per_occupied_room_night,decimal,base units per occupied room-night,"Synthetic planning assumption, not a measured industry benchmark."
+occupancy,hotel_id,text,identifier,Composite primary key with date. Foreign key to hotels.
+occupancy,date,date,YYYY-MM-DD,Forecast consumption date. Day 1 is 2026-11-20.
+occupancy,occupancy_rate,decimal,fraction from 0 to 1,"0.80 means 80%. Blank is missing, not zero."
+inventory,hotel_id,text,identifier,Composite primary key with item_id and as_of_date. Foreign key to hotels.
+inventory,item_id,text,identifier,Foreign key to items.
+inventory,as_of_date,date,YYYY-MM-DD,"Snapshot date, 2026-11-19."
+inventory,on_hand_units,integer,base units,Nonnegative. Blank blocks the affected item.
+inventory,safety_stock_units,integer,base units,Nonnegative reserve threshold. At or below it triggers review.
+suppliers,supplier_id,text,identifier,Primary key.
+suppliers,supplier_name,text,name,Fictional supplier label.
+approved_suppliers,item_id,text,identifier,Primary key in this simplified preferred-supplier file. Foreign key to items.
+approved_suppliers,supplier_id,text,identifier,Foreign key to suppliers.
+approved_suppliers,approval_status,text,category,approved or inactive. Inactive suppliers cannot receive requisitions.
+approved_suppliers,unit_price,decimal,USD per base unit,Existing replenishment contract price. Shipping assumed included.
+approved_suppliers,lead_time_days,integer,calendar days,Positive. Delivery date = as-of date plus lead time.
+approved_suppliers,minimum_order_units,integer,base units,Positive supplier minimum for an order line.
+approved_suppliers,pack_size_units,integer,base units per case,Positive. Round final order upward to complete packs.
+purchase_orders,po_id,text,identifier,Primary key. One item per order in this dataset.
+purchase_orders,hotel_id,text,identifier,Foreign key to hotels.
+purchase_orders,item_id,text,identifier,Foreign key to items.
+purchase_orders,supplier_id,text,identifier,Foreign key to suppliers.
+purchase_orders,ordered_units,integer,base units,Original line quantity.
+purchase_orders,outstanding_units,integer,base units,Remaining quantity only. Between zero and ordered_units.
+purchase_orders,expected_arrival_date,date,YYYY-MM-DD,Current scheduled or last-known arrival. Past dates do not imply receipt.
+purchase_orders,status,text,category,Only confirmed future receipts count. received and cancelled are excluded. delayed_unconfirmed is flagged and excluded.
+sourcing_requirements,requirement_id,text,identifier,Primary key.
+sourcing_requirements,item_id,text,identifier,Foreign key to items.
+sourcing_requirements,required_units,integer,base units,Positive planned tender quantity.
+sourcing_requirements,min_on_time_rate,decimal,fraction,Eligibility requires on-time rate >= 0.90.
+sourcing_requirements,max_defect_rate,decimal,fraction,Eligibility requires defect rate <= 0.02.
+supplier_quotes,quote_id,text,identifier,Primary key.
+supplier_quotes,requirement_id,text,identifier,Foreign key to sourcing_requirements.
+supplier_quotes,supplier_id,text,identifier,Foreign key to suppliers. Unique with requirement_id.
+supplier_quotes,quoted_unit_price,decimal,USD per base unit,Positive price for the specified product.
+supplier_quotes,shipping_cost,decimal,USD per tender order,Nonnegative fixed shipping charge for required_units.
+supplier_quotes,minimum_order_units,integer,base units,Supplier is ineligible if this exceeds required_units.
+supplier_quotes,payment_days,integer,days,Net payment period. Score capped at 60 days.
+supplier_performance,supplier_id,text,identifier,Composite primary key with item_id. Foreign key to suppliers.
+supplier_performance,item_id,text,identifier,Foreign key to items.
+supplier_performance,period_start,date,YYYY-MM-DD,First day of synthetic historical observation window.
+supplier_performance,period_end,date,YYYY-MM-DD,Last day of observation window. No future observations.
+supplier_performance,deliveries_count,integer,deliveries,Positive denominator for on-time rate.
+supplier_performance,on_time_deliveries,integer,deliveries,Between zero and deliveries_count.
+supplier_performance,inspected_units,integer,base units inspected,Positive denominator for defect rate.
+supplier_performance,defective_units,integer,base units rejected,Between zero and inspected_units.
+supplier_performance,on_time_rate,decimal,fraction,on_time_deliveries / deliveries_count. Recomputed in the workbook.
+supplier_performance,defect_rate,decimal,fraction,defective_units / inspected_units. Recomputed in the workbook.
+policy,parameter,text,identifier,Primary key. Defines how to parse the value.
+policy,value,mixed,see unit,"ISO date, number, or boolean. CSV stores text; parse using parameter."
+policy,unit,text,unit,Interpretation of value.
+policy,definition,text,description,Business meaning of the parameter.
+scenarios,scenario_id,text,identifier,Primary key. BASE means use unchanged CSV inputs.
+scenarios,scenario_name,text,description,Business condition represented.
+scenarios,application,text,category,"Agent 1, Agent 2, or Both."
+scenarios,expected_behavior,text,acceptance criterion,Expected future behavior. Not a measured test result.
+scenario_overrides,scenario_id,text,identifier,Foreign key to scenarios.
+scenario_overrides,dataset,text,CSV stem,Input table to change.
+scenario_overrides,row_key_json,JSON object,key fields,Match exactly one row using all listed fields.
+scenario_overrides,field,text,column name,Existing field to replace.
+scenario_overrides,replacement_json,JSON value,typed replacement,JSON null is missing. JSON 0 is valid zero. Parse JSON rather than treating it as text.
